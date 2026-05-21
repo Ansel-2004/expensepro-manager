@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Expense Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="menu">
+
+    <a href="/dashboard">
+
+        🏠 Dashboard
+
+    </a>
+
+    <a href="/addexpense">
+
+        ➕ Add Expense
+
+    </a>
+
+    <a href="/chart">
+
+        📊 Analytics
+
+    </a>
+
+    <a href="/report">
+
+        📄 Download Report
+
+    </a>
+
+    <a href="/logout">
+
+        🚪 Logout
+
+    </a>
+
+</div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div>
+
+                <h1>
+
+                    Expense Dashboard
+
+                </h1>
+
+                <p>
+
+                    Manage and track your expenses professionally
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FILTER -->
+
+        <form method="GET"
+        action="/dashboard"
+        class="filter-form">
+
+            <select name="month">
+
+                <option value="">
+                    All Months
+                </option>
+
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+
+            </select>
+
+            <select name="year">
+
+                <option value="">
+                    All Years
+                </option>
+
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+
+            </select>
+
+            <select name="category">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <button type="submit">
+
+                Filter
+
+            </button>
+
+        </form>
+
+        <!-- SUMMARY -->
+
+        <div class="cards-container">
+
+            <div class="summary-card">
+
+                <h3>Total Expense</h3>
+
+                <p>₹ {{ total }}</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Total Categories</h3>
+
+                <p>{{ total_categories }}</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Highest Category</h3>
+
+                <p>{{ highest_category }}</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Highest Amount</h3>
+
+                <p>₹ {{ highest_category_amount }}</p>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-box">
+
+            <table>
+
+                <tr>
+
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Action</th>
+
+                </tr>
+
+                {% for expense in expenses %}
+
+                <tr>
+
+                    <td>{{ expense[1] }}</td>
+
+                    <td>₹ {{ expense[2] }}</td>
+
+                    <td>{{ expense[3] }}</td>
+
+                    <td>{{ expense[4] }}</td>
+
+                    <td>
+
+                        <a href="/edit/{{ expense[0] }}"
+                        class="edit-btn">
+
+                            Edit
+
+                        </a>
+
+                        <a href="/delete/{{ expense[0] }}"
+                        class="delete-btn">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

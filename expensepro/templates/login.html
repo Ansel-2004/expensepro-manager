@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Login - ExpensePro</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="auth-left">
+
+        <h1>
+            💰 ExpensePro
+        </h1>
+
+        <p>
+
+            Smart expense management system
+            for tracking, analyzing and
+            managing daily financial activities.
+
+        </p>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="auth-right">
+
+        <form action="/login"
+        method="POST"
+        class="auth-form">
+
+            <h2>
+                Welcome Back
+            </h2>
+
+            <input type="text"
+            name="username"
+            placeholder="Enter Username"
+            required>
+
+            <input type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+            <button type="submit">
+
+                Login
+
+            </button>
+
+            <p>
+
+                Don't have an account?
+
+                <a href="/register">
+
+                    Register
+
+                </a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

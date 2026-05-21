@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>ExpensePro</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/chart">Analytics</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <h1>Expense Analytics 📊</h1>
+
+        <div class="chart-container">
+
+            <canvas id="myChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let labels = {{ labels | safe }};
+    let values = {{ values | safe }};
+
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+
+        type: 'pie',
+
+        data: {
+
+            labels: labels,
+
+            datasets: [{
+
+                label: 'Expenses',
+
+                data: values,
+
+                backgroundColor: [
+                    '#2563eb',
+                    '#10b981',
+                    '#f59e0b',
+                    '#ef4444',
+                    '#8b5cf6',
+                    '#06b6d4',
+                    '#f97316'
+                ],
+
+                borderWidth: 2
+
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: 'top'
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

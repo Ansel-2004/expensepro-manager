@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Add Expense</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2 class="logo">
+
+            ExpensePro
+
+        </h2>
+
+        <div class="menu">
+
+            <a href="/dashboard">
+
+                🏠 Dashboard
+
+            </a>
+
+            <a href="/addexpense">
+
+                ➕ Add Expense
+
+            </a>
+
+            <a href="/chart">
+
+                📊 Analytics
+
+            </a>
+
+            <a href="/logout">
+
+                🚪 Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="expense-box">
+
+            <h2>
+
+                Add New Expense
+
+            </h2>
+
+            <form action="/add"
+            method="POST"
+            class="expense-form">
+
+                <input type="text"
+                name="title"
+                placeholder="Expense Title"
+                required>
+
+                <input type="number"
+                name="amount"
+                placeholder="Amount"
+                required>
+
+                <select name="category"
+                required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+
+                </select>
+
+                <input type="date"
+                name="date"
+                required>
+
+                <button type="submit">
+
+                    Add Expense
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
